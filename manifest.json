@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "GraphQL Inspector",
+  "description": "Inspect GraphQL network requests in DevTools",
+  "version": "1.0",
+
+  "devtools_page": "devtools.html",
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": ["storage", "tabs", "webRequest"],
+
+  "host_permissions": ["<all_urls>"],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html", "devtools.html", "devtools.js", "panel.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  }
+}
