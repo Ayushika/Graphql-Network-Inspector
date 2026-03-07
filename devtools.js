@@ -17,6 +17,19 @@ chrome.devtools.network.onRequestFinished.addListener(function (request) {
     // Capture request headers
     const headers = request.request.headers || [];
 
+    // Chrome sometimes strips the cookie header from HAR headers.
+    // If it's missing, synthesise it from request.request.cookies.
+    const hasCookieHeader = headers.some(
+      (h) => h.name.toLowerCase() === "cookie"
+    );
+    if (!hasCookieHeader) {
+      const cookies = request.request.cookies || [];
+      if (cookies.length > 0) {
+        const cookieStr = cookies.map((c) => `${c.name}=${c.value}`).join("; ");
+        headers.push({ name: "cookie", value: cookieStr });
+      }
+    }
+
     request.getContent(function (responseText) {
       let response = null;
       try {
@@ -32,7 +45,7 @@ chrome.devtools.network.onRequestFinished.addListener(function (request) {
           variables: body.variables || {},
           headers: headers,
           response: response,
-          duration: Math.round(request.time), // ms from HAR
+          duration: Math.round(request.time),
           timestamp: Date.now(),
         },
       });
